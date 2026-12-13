@@ -2,20 +2,40 @@
 
 **When can risk management select a tail exponent of two?**
 
-[Read the paper (PDF)](paper/variance-boundary.pdf) · [LaTeX source](paper/variance-boundary.tex) · [Source notes](SOURCES.md) · [Replication guide](replication/README.md)
+Odysseus Research · Working paper · December 2026
 
-If a loss twice as large is only four times rarer, moving to the next range of losses does not reduce its contribution to variance. A trading desk can go an entire career without observing that range. Does the fact that desks manage squared risk drive markets toward exactly this boundary?
+**[Read the paper →](paper/variance-boundary.pdf)**　[Source notes](SOURCES.md)　[Reproduce the estimates](replication/README.md)
 
-The paper gives a conditional answer. A classical integrated-GARCH theorem produces the inverse-square tail without assuming that returns follow a power law. But the theorem assumes mean-unit transmission of the variance state. Competition for risk allowances is a possible explanation for the restriction, not a proof. The paper develops that distinction, gives a counterexample in which an exponent of two coexists with **finite** variance, and specifies a mandate-based empirical test.
+![Four doubling bands of losses. At tail exponent two they contribute equally to squared loss. At exponent three the contributions halve: one, one-half, one-quarter, one-eighth.](figures/loss-bands.svg)
 
-![Two histories of the downside Hill exponent, through December 11, 2026. The 1928 start ends at 3.09 and the 1962 start at 2.91.](figures/history.png)
+If the next band of losses is twice as severe but only four times rarer, it contributes just as much to variance as the band before it. A trader can spend a career without seeing that next band. **Could institutions that size trades by variance drive markets toward this boundary?**
 
-**Read the evidence:** At the same square-root cutoff the longer U.S. price-index history does not continue the shorter sample’s apparent staircase toward two. Other tail cutoffs reverse the direction of the start-date effect. These estimates describe downside daily log returns, not loss probabilities on an unlevered simple return and not the exponent of a density.
+## An exact result, an open question
 
-## Reproduce and inspect
+A classical volatility model produces an inverse-square return tail when one unit of its variance state carries forward on average. The result is exact. The economic question is whether competition makes that restriction hold in real markets. A desk using its full allowance is not the same thing as an entire market passing risk forward one for one.
 
-- [Expanding histories](data/expanding_comparable.csv) and [threshold sensitivity](data/sample_dependence.csv) are derived results, not vendor price data.
-- See the [replication guide](replication/README.md) for input requirements and checks. Historical raw prices are not redistributed. A publication-time snapshot is distinct from a later vendor revision.
-- To typeset: from `paper/`, run `tectonic variance-boundary.tex`. Font fallback is supported; layout may differ by platform. No claim of byte-identical PDF builds is made.
+The paper also gives a counterexample: a market can have tail index two and **finite** variance. That is why observing the number alone cannot identify either the mechanism or the risk.
 
-Working paper, December 2026. The technical result belongs to the cited literature; the proposed institutional interpretation and empirical design are hypotheses. No trading recommendation or claim of peer review.
+## What the U.S. history shows
+
+![Expanding estimates of the downside tail exponent through December 11, 2026. The 1928-start series ends at 3.09; the 1962-start series ends at 2.91.](figures/history.png)
+
+With a **1962 start**, crashes in 1987 and 2008 produce two conspicuous drops. With a **1928 start**, the same drops are smaller. At the primary cutoff, the estimates end at **2.91 and 3.09**, respectively; at the 1% and 2% cutoffs, their ordering reverses. This is a comparison of downside daily log returns and overlapping histories—not a proof of convergence. Pre-1957 price observations are from a predecessor index.
+
+## Explore the work
+
+| If you want to… | Start here |
+| :-- | :-- |
+| Follow the argument from the four loss bands to a testable hypothesis | [Eight-page paper](paper/variance-boundary.pdf) · [LaTeX](paper/variance-boundary.tex) |
+| Check what comes from prior research | [Annotated source ledger](SOURCES.md) · [Bibliography](paper/references.tex) |
+| Inspect the historical record | [Annual estimates](data/expanding_comparable.csv) · [Threshold sensitivity](data/sample_dependence.csv) · [Data provenance](data/PROVENANCE.md) |
+| Recompute from your own data | [Replication guide](replication/README.md) · [Estimator](replication/hill.py) |
+
+### Check the release locally
+
+~~~sh
+python3 -B replication/test_hill.py
+python3 -B replication/validate.py
+~~~
+
+These commands test the estimator and validate the frozen tables; they do **not** reconstruct the historical returns. Raw vendor data is not redistributed. For a full rebuild, follow the [input and calendar instructions](replication/README.md). To typeset the paper, run `tectonic variance-boundary.tex` from `paper/`; font selection can affect pagination.
