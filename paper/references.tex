@@ -1,0 +1,65 @@
+% Self-contained article bibliography; hyperlinks require hyperref.
+\clearpage
+\begingroup
+\providecommand{\refname}{References}
+\providecommand{\bibname}{References}
+\newcommand{\vbdoi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\vbbibstyle}{\fontsize{10.5}{13.2}\selectfont\raggedright
+  \setlength{\itemsep}{5pt}\setlength{\parsep}{0pt}}
+\renewcommand{\refname}{References}
+\renewcommand{\bibname}{References}
+\begin{thebibliography}{99}
+\vbbibstyle
+\bibitem{mandelbrot} B. Mandelbrot (1963). The variation of certain speculative prices.
+  \emph{Journal of Business} \textbf{36}, 394--419. \vbdoi{10.1086/294632}
+\bibitem{gop} P. Gopikrishnan, V. Plerou, L. A. Nunes Amaral, M. Meyer, and H. E. Stanley (1999).
+  Scaling of the distribution of fluctuations of financial market indices.
+  \emph{Physical Review E} \textbf{60}, 5305--5316. \vbdoi{10.1103/PhysRevE.60.5305}
+\bibitem{gabaix} X. Gabaix, P. Gopikrishnan, V. Plerou, and H. E. Stanley (2003).
+  A theory of power-law distributions in financial market fluctuations.
+  \emph{Nature} \textbf{423}, 267--270. \vbdoi{10.1038/nature01624}
+\bibitem{hill} B. M. Hill (1975). A simple general approach to inference about the tail of a distribution.
+  \emph{Annals of Statistics} \textbf{3}, 1163--1174. \vbdoi{10.1214/aos/1176343247}
+\bibitem{threshold} J. Danielsson, L. de Haan, L. Peng, and C. G. de Vries (2001).
+  Using a bootstrap method to choose the sample fraction in tail index estimation.
+  \emph{Journal of Multivariate Analysis} \textbf{76}, 226--248. \vbdoi{10.1006/jmva.2000.1903}
+\bibitem{taleb} N. N. Taleb (2019). How much data do you need? An operational, pre-asymptotic metric for fat-tailedness.
+  \emph{International Journal of Forecasting} \textbf{35}, 677--686. \vbdoi{10.1016/j.ijforecast.2018.10.003}
+\bibitem{brown} S. J. Brown, W. N. Goetzmann, and S. A. Ross (1995). Survival.
+  \emph{Journal of Finance} \textbf{50}, 853--873. \vbdoi{10.1111/j.1540-6261.1995.tb04039.x}
+\bibitem{bgt} N. H. Bingham, C. M. Goldie, and J. L. Teugels (1987).
+  \emph{Regular Variation}. Cambridge University Press. \vbdoi{10.1017/CBO9780511721434}
+\bibitem{kesten} H. Kesten (1973). Random difference equations and renewal theory for products of random matrices.
+  \emph{Acta Mathematica} \textbf{131}, 207--248. \vbdoi{10.1007/BF02392040}
+\bibitem{goldie} C. M. Goldie (1991). Implicit renewal theory and tails of solutions of random equations.
+  \emph{Annals of Applied Probability} \textbf{1}, 126--166. \vbdoi{10.1214/aoap/1177005985}
+\end{thebibliography}
+
+\clearpage
+\renewcommand{\refname}{References (continued)}
+\renewcommand{\bibname}{References (continued)}
+\begin{thebibliography}{99}
+\setcounter{enumiv}{10}
+\vbbibstyle
+\bibitem{arch} R. F. Engle (1982). Autoregressive conditional heteroscedasticity with estimates of the variance of United Kingdom inflation.
+  \emph{Econometrica} \textbf{50}, 987--1007. \vbdoi{10.2307/1912773}
+\bibitem{garch} T. Bollerslev (1986). Generalized autoregressive conditional heteroskedasticity.
+  \emph{Journal of Econometrics} \textbf{31}, 307--327. \vbdoi{10.1016/0304-4076(86)90063-1}
+\bibitem{igarch} R. F. Engle and T. Bollerslev (1986). Modelling the persistence of conditional variances.
+  \emph{Econometric Reviews} \textbf{5}, 1--50. \vbdoi{10.1080/07474938608800095}
+\bibitem{nelson} D. B. Nelson (1990). Stationarity and persistence in the GARCH(1,1) model.
+  \emph{Econometric Theory} \textbf{6}, 318--334. \vbdoi{10.1017/S0266466600005296}
+\bibitem{mikosch} T. Mikosch and C. St\u{a}ric\u{a} (2000). Limit theory for the sample autocorrelations and extremes of a GARCH(1,1) process.
+  \emph{Annals of Statistics} \textbf{28}, 1427--1451. \vbdoi{10.1214/aos/1015957401}
+\bibitem{adrian} T. Adrian and H. S. Shin (2010). Liquidity and leverage.
+  \emph{Journal of Financial Intermediation} \textbf{19}, 418--437. \vbdoi{10.1016/j.jfi.2008.12.002}
+\bibitem{aymanns} C. Aymanns and J. D. Farmer (2015). The dynamics of the leverage cycle.
+  \emph{Journal of Economic Dynamics and Control} \textbf{50}, 155--179. \vbdoi{10.1016/j.jedc.2014.09.015}
+\bibitem{patzelt} F. Patzelt and K. Pawelzik (2013). An inherent instability of efficient markets.
+  \emph{Scientific Reports} \textbf{3}, 2784. \vbdoi{10.1038/srep02784}
+\bibitem{french} K. R. French. \href{https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/f-f_factors.html}{Fama/French factors: construction and market definition}.
+  Kenneth R. French Data Library. \href{https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_daily_CSV.zip}{Daily U.S. three-factor file}; accessed December 13, 2026.
+\bibitem{yahoo} Yahoo Finance. \href{https://finance.yahoo.com/quote/\%5EGSPC/history/}{S\&P 500 (\texttt{\string^GSPC}): historical data}.
+  Vendor daily price-index closes, including predecessor history; accessed December 13, 2026.
+\end{thebibliography}
+\endgroup

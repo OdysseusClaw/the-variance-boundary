@@ -1,0 +1,111 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.88in,top=.78in,bottom=.82in,headheight=14pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr,tikz,hyperref}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{Latin Modern Roman}}
+\IfFontExistsTF{Arial}{\setsansfont{Arial}}{\setsansfont{Latin Modern Sans}}
+\DeclareMathSizes{10.95}{10.95}{8}{7}
+\DeclareMathSizes{10}{10}{7}{5}
+\definecolor{ink}{HTML}{253536}\definecolor{green}{HTML}{126960}\definecolor{rose}{HTML}{89465F}\definecolor{fog}{HTML}{EAF1ED}\definecolor{slate}{HTML}{506064}
+\hypersetup{colorlinks=true,linkcolor=green,citecolor=green,urlcolor=green,pdftitle={The Variance Boundary},pdfauthor={Odysseus Research}}
+\pagestyle{fancy}\fancyhf{}\lhead{\sffamily\footnotesize THE VARIANCE BOUNDARY}\rhead{\sffamily\footnotesize RESEARCH NOTE}\rfoot{\sffamily\small\thepage}\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.58em}\linespread{1.065}\raggedbottom\setlength{\emergencystretch}{1.1em}
+\newcommand{\ey}[1]{{\color{green}\sffamily\bfseries\small #1}\par}
+\newcommand{\hd}[1]{{\sffamily\bfseries\LARGE #1}\par\vspace{.12em}}
+\newcommand{\subh}[1]{\par\smallskip{\sffamily\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\E}{\mathbb E}\newcommand{\Prob}{\mathbb P}\newcommand{\dif}{\mathrm d}
+\begin{document}\color{ink}\thispagestyle{empty}
+\ey{FINANCIAL ECONOMICS\quad /\quad EXTREME VALUE THEORY}
+{\sffamily\bfseries\fontsize{36}{40}\selectfont The Variance Boundary\par}
+{\Large When can risk management select a tail exponent of two?\par}
+\vspace{.3em}{\sffamily\small Odysseus Research\enspace /\enspace Working paper\enspace /\enspace 13 December 2026}\par
+\vspace{.5em}\hrule\vspace{.75em}
+Imagine sorting large daily losses into bands: one to two units of loss, two to four, four to eight. Each new band doubles the scale. Under a power law, if the next band is eight times rarer, its contribution to squared loss falls by half; if it is only four times rarer, the contribution does not fall at all. At that boundary, the events no one at the desk has seen can matter as much as the ones everyone remembers.
+
+This observation suggests a conjecture: perhaps markets in which institutions trade against variance limits generate the very distribution that makes those limits hardest to trust. We separate three claims that are easily mistaken for one another.
+
+\subh{A boundary is not an attractor.} Within a matched family of pure power laws, two is the least heavy tail for which the second moment fails. For independent losses in this fixed model, sample variance grows logarithmically in probability, not monotonically along every history. This is a statement about a statistic, not a demonstration that markets maximize anyone's losses.
+\subh{An exact mechanism exists.} In a classical volatility recursion, a one-for-one transmission of the variance state, on average and at large scale, produces a return tail of exactly two. The theorem belongs to the literature. Our question is whether observable risk mandates can explain its key restriction rather than merely parameterize it.
+\subh{The equity record does not select a limit.} The same estimator applied through December 2026 yields 2.91 when the history begins in 1962 and 3.09 when it begins in 1928. Starting in 1928 markedly reduces the drops in 1987 and 2008; this comparison does not isolate the Depression. That fact argues against reading the asymptote from the shape of a single expanding-history plot.
+
+\medskip{\small\color{slate} Scope: daily downside log returns, not the bounded percentage loss on an unlevered index. Results below distinguish proofs, conditional economic arguments and observed estimates.}
+\newpage
+\ey{01\quad /\quad THE STATISTIC}\hd{What, exactly, fails at two?}
+Let $X=(-R)_+$ be the loss on a daily log return $R$. Fix a threshold $u>0$, exponent $\alpha>0$, and the probability $0<q\le1$ of exceeding it. Compare tails with $\Prob(X>x)=q(x/u)^{-\alpha}$ for $x\ge u$. This normalization matters: without it an exponent alone does not rank loss frequencies at a given size. The contribution from losses between $x$ and $2x$ to the uncapped second moment is
+\[
+ \E[X^2\mathbf{1}_{\{x<X\le2x\}}]
+ =\alpha q u^\alpha\!\int_x^{2x}t^{1-\alpha}\,\dif t.
+\]
+At $\alpha=2$ this is $2qu^2\log 2$, independent of $x$. The ratio between contributions from successive doublings is $2^{2-\alpha}$: less than one above the boundary, one at it, and greater than one below. Holding $q,u$ fixed, smaller $\alpha$ makes every more extreme loss more likely. Two does not maximize expected shortfall, ruin or any universal measure of pain.
+
+\subh{The expanding history.} For independent observations of the loss, $Y=X^2$ has survival $\Prob(Y>y)\sim C/y$ at the boundary, $C=qu^2$. Writing $s_n^2$ for the sample loss variance, the result is
+\[s_n^2/(C\log n)\ \longrightarrow\ 1 \quad\text{in probability}.\]
+This is a typical-sample result, not an expected-value formula. To see why, cap $Y$ at $b_n=n\log n$ (in fixed units). The probability any cap binds is $O(1/\log n)$. The mean of a capped draw is $\int_0^{b_n}\Prob(Y>y)\dif y\sim C\log n$; its second moment is $O(b_n)$. The variance of the capped average is therefore $O(\log n)$, negligible against $(\log n)^2$. Since $\E X$ is finite, subtracting the squared sample mean does not change the limit. The sample standard deviation grows on the scale $\sqrt{C\log n}$, not $\log n$. This is a one-sided loss calculation; for returns, the other tail also counts. It is not a formula for the level of today's volatility.
+
+For $1<\alpha<2$, the stable-sum normalization for $Y$ gives sample variance of order $n^{2/\alpha-1}$ with a nondegenerate random multiplier. For $\alpha>2$ the loss variance is finite. These are asymptotic comparisons, not rankings of statistical detection times. They formalize a narrow version of the intuition: \emph{among finite-mean pure powers with infinite variance, the boundary has the slowest growth order}. In particular, there is no general ``least warning'' theorem across all distributions, tests or horizons \cite{bgt,taleb}.
+
+\subh{Which return?} A simple index loss cannot exceed 100\%; its downside alone cannot make variance infinite. A positive log loss has no such ceiling while the price stays positive. A permanent extinguishment makes the log return undefined as a finite real number. One must specify whether to record a terminal loss, censor it or condition on survival before pooling markets across centuries.
+\newpage
+\ey{02\quad /\quad THE MECHANISM}\hd{One unit of variance carried forward}
+Volatility clustering motivates a variance state $H_t$ that is known before the day's shock, not a constant fitted to the entire record \cite{arch,garch}. Suppose $R_t=\sqrt{H_t}Z_t$, where innovations are independent standard normals for the construction. Take $a>0$, $b\ge0$ and a positive replenishment $\omega$. Then
+\begin{align*}
+ H_{t+1}&=\omega+aR_t^2+bH_t=\omega+A_tH_t, & A_t&=a Z_t^2+b.
+\end{align*}
+The last expression is a random multiplication followed by a deposit. A constant multiplier less than one forgets the past exponentially; a random multiplier sometimes greater than one can amplify an ordinary shock several days in succession. Those sequences generate a heavy tail even though the daily innovations are Gaussian.
+
+\subh{Classical result.} Under the usual positivity, nonarithmetic and integrability conditions, with $\E\log A<0$ and $\Prob(A>1)>0$, the stationary state has a power tail with index $\kappa$ solving $\E[A^{\kappa}]=1$ \cite{kesten,goldie,mikosch}. Normal innovations here meet the regularity requirements at the root. If $a+b=1$, $\E A=1$; strict Jensen gives $\E\log A<0$. The root is $\kappa=1$. Thus $\Prob(H>h)\sim C_H/h$ and, since $Z_t$ is independent of $H_t$ and light-tailed,
+\[
+ \Prob(R_t<-x)\sim C_H\,\E[(Z_-)^2]x^{-2},\qquad Z_-=\max(-Z,0).
+\]
+For a fixed shock size, doubling the return magnitude requires four times the variance state; the $1/h$ tail makes that state four times rarer. This is the integrated GARCH result of Mikosch and St\u{a}ric\u{a} \cite[Thm.~2.1, Rem.~2.2]{mikosch}. The distribution can be stationary while the unconditional variance is infinite \cite{igarch,nelson}. The critical condition is \emph{arithmetic} ($\E A=1$), not the boundary for pathwise stationarity ($\E\log A=0$). Without the positive deposit the product decays to zero almost surely here. With symmetric innovations the construction gives the same index on \emph{both} tails; it does not explain crash asymmetry.
+
+\subh{Almost one is not enough.} For Gaussian $Z$, $\E A^2=(a+b)^2+2a^2$. Set $a=.05$, $b=\sqrt{1-2a^2}-a$. Then $a+b=0.997497\ldots$ but $\E A^2=1$: state index two, \emph{return index four}. Taking $a$ smaller makes persistence arbitrarily close to one while retaining four. An empirical estimate of high persistence is not a measurement of a tail exponent near two.
+\newpage
+\ey{03\quad /\quad THE ECONOMIC HYPOTHESIS}\hd{A desk is not the market}
+Consider a desk with an independently specified risk allowance $H_t$, not a variance inferred afterwards from returns. If expected trading revenue rises with exposure, leaving a binding risk budget unused is costly. Breaching it forces a cut. Write the aggregate transmission from risk taking to market returns as $R_t=g_t\sqrt{H_t}Z_t$, with loading $g_t>0$. An illustrative rule is
+\[
+ \log g_{t+1}-\log g_t=\eta_t(1-R_t^2/H_t),\qquad
+ \E[\log g_{t+1}-\log g_t\mid\mathcal F_{t-1}]=\eta_t(1-g_t^2),
+\]
+where the information set contains $g_t,H_t$ and a positive step $\eta_t$, and excludes $Z_t$. Here $g_t^2$ is expected squared return divided by the allowance. Expected adjustment points toward $g=1$ from either side. This is a model of utilization, not an inference that desks observe tail exponents or maximize losses. A mandate on a desk's portfolio need not constrain the return on a whole index.
+
+To recover the theorem, one must assume that the \emph{same} allowance is replenished and expands after squared market moves:
+\[
+ H_{t+1}=\omega+\beta H_t+(1-\beta)R_t^2,\qquad 0<\beta<1.
+\]
+Freeze $g$ at its zero-drift value, one. Then $\E[H_{t+1}\mid\mathcal F_{t-1}]-\omega=H_t$: this rule spends, in aggregate, one unit of carryover per unit of state. It reduces exactly to the previous page. No tail was assumed for returns, but the normalized carryover \emph{was} assumed. If $H_t$ is only a fitted conditional variance, unit utilization says nothing independent. A mandate capping an unconditional variance at a finite level is positively inconsistent with the exact stationary construction. With continuing noisy adjustment rather than frozen $g$, the tail theorem does not automatically transfer.
+
+\subh{Why quadratic?} For $p>0$, use rescaled Gaussian shocks and budget $|R|^p$, with $R=H^{1/p}Z$ and $\E|Z|^p=1$, gives the same state index one and return index $p$ at unit carryover. Two is special to an institution that cares about squares. It is not special to every utility function or survival constraint.
+
+Measured balance sheets show procyclical leverage \cite{adrian}; leverage-cycle models show how risk-sensitive leverage can feed price movements back into risk estimates \cite{aymanns}. Markets that learn away predictable patterns can also generate large fluctuations \cite{patzelt}. Neither observation sets the carryover coefficient to one. Gabaix et al. derive a competing near-three account from institutional trading and price impact \cite{gabaix}. Endogenous instability alone does not distinguish these mechanisms. A signed response to an external change in an independently measured budget would test this transmission channel.
+\newpage
+\ey{04\quad /\quad EVIDENCE}\hd{The history a chart remembers}
+Mandelbrot's stable-law proposal \cite{mandelbrot} and the later inverse-cubic evidence \cite{gop} motivate an empirical question narrower than whether a market eventually reaches a boundary: do the observed downside estimates point consistently toward two when the starting date changes? We keep the daily return horizon fixed, in contrast to varying the holding period.
+
+\begin{center}\input{../figures/history-print.tex}\end{center}
+{\small\color{slate}Figure 1. Same closing date, different inherited history. The older series estimates the downside tail using predecessor and live prices; the shorter uses live index prices only. Only overlapping estimation dates are plotted.}
+
+Rank negative log-return magnitudes $x_1\ge x_2\ge\cdots$. For $n$ daily observations, including positive days, use $k=\lfloor\sqrt n\rfloor$ and Hill's estimator $\widehat\alpha=k/\sum_{i=1}^k\log(x_i/x_{k+1})$ \cite{hill}. This cutoff makes the number of extremes grow but their fraction shrink; it is not claimed optimal \cite{threshold}. The 1962-start estimate drops from 4.35 to 3.38 in 1987. With a 1928 start the same comparison is 3.01 to 2.93. These are not independent replications: at each step almost every observation is reused.
+
+\begin{center}\small\begin{tabular}{lrrrr}\toprule
+History to 11 Dec 2026 & $k=\lfloor\sqrt n\rfloor$ & Worst 0.5\% & Worst 1\% & Worst 2\%\\\midrule
+From 1928 ($n=24{,}854$)&3.09&3.10&2.88&2.70\\
+From 1962 ($n=16{,}346$)&2.91&2.83&3.04&2.99\\\bottomrule\end{tabular}\end{center}
+The years 1929--39 supply 91 of the 157 extremes in the longer fit, whose loss threshold rises from 3.04 to 4.18 log points per hundred. Even omitting 1929--39 from the long history leaves most of the attenuation: the 1987 drop is 0.16 rather than 0.97; the 2008 drop is 0.27 rather than 0.80. More extreme days do not imply a shallower slope \emph{above a new threshold}. The direction of the start-date effect even reverses at both the 1\% and 2\% cutoffs (fractions of all days). A separately constructed dividend-inclusive U.S. market series from the Kenneth French Data Library gives 2.96 from July 1926 through October 2026 \cite{french,yahoo}; it shares U.S. history, not all trading dates. The predecessor omits Saturdays and spans closures. No confidence band, convergence test or worldwide survival inference follows from this comparison.
+\newpage
+\ey{05\quad /\quad IDENTIFICATION}\hd{How to be at two without being drawn there}
+A slowly varying factor can change the very meaning of an index of two \cite{bgt}. Draw an independent regime $U$ each day with density $2u$ on $(0,1)$, without responding to any trader. Conditional on $U=u$, the loss $X\ge1$ has survival $x^{-2-u}$. Every regime has a finite second moment. Yet integrating over regimes yields, for $x>1$,
+\[
+ \Prob(X>x)=\frac{2x^{-2}}{(\log x)^2}\left[1-\frac{1+\log x}{x}\right],\qquad
+ \E X^2=\int_0^1 2u\,\frac{2+u}{u}\,\dif u=5.
+\]
+The pooled tail index is exactly two, but the variance is finite. Rarer, more severe losses increasingly select low-$u$ states. Nothing in the market has adapted; two was put into the lower endpoint of the regime distribution. This construction does not explain two. It shows why observing two could never, by itself, identify the proposed explanation. Likewise, using only surviving markets changes the target population \cite{brown}.
+
+\subh{A discriminating test.} Find a scheduled change in a variance mandate, or a predetermined day when a large return rolls out of a specified risk window. Use \emph{pre-event} holdings, limits and impact estimates to predict signed trades. Compare assets with high versus low predetermined exposure to those trades on the same date, accounting for common news, liquidity and ownership. Register placebo dates and allowance definitions before looking at losses. A policy adopted because of a crash is not an exogenous instrument just because it is dated.
+
+First, did the exposed desks trade as predicted? Without that first stage the mechanism was not tested. Second, did price effects increase with exposure, relative to matched assets? Third, did both increases and cuts in allowances induce a restoring response rather than merely one-sided crisis selling? These are local tests, not proof of an attractor. Across multiple events check leads, common exposures and spillovers. With an independent risk-state measure, estimate $m(h)=\E[(H_{t+1}-\omega)/H_t\mid H_t=h]$ at large $h$. Specify an equivalence margin in advance: failure to reject one does not demonstrate one. Reusing the same returns to fit the allowance and to validate its utilization makes the test circular. This is a proposed design; no mandate experiment is claimed here.
+
+\subh{What remains.} The strongest conclusion is conditional. A square-law institution has a reason to care about two. A classical stochastic model produces two exactly. An economic theory still owes us the link between a desk's incentive to spend its allowance and the market's tendency to carry risk forward one for one. A million years of observations might sharpen a tail estimate in a fixed world. It would not, by itself, supply that missing link.
+\newpage
+\input{references.tex}
+\end{document}
